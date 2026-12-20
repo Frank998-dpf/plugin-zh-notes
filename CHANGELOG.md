@@ -1,3 +1,9 @@
+# 0.6.8
+
+- Add 1,900 offline Chinese plugin references and revise 116 existing entries, including clearer names for ACE Actions, Access Keys, and YouTube Panel.
+- Cover all 11,838 plugins with more than 10 downloads in the December 20, 2026 official snapshot. Retain 376 other entries for a total of 12,214.
+- Personal notes and cached translations retain priority. Some entries were drafted with machine translation and the full collection has not been individually reviewed.
+
 # 0.6.7
 
 - Keep the settings translation popover inside the active Settings modal so it shares the modal stacking context, with a body fallback outside modal pages.

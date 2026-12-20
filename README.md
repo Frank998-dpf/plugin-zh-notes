@@ -4,7 +4,7 @@
 
 This plugin helps you view and organize your installed third‑party Obsidian plugins. It keeps the original plugin names while displaying their Chinese aliases and descriptions.
 
-用于查阅与整理你已安装的 Obsidian 第三方插件，保留插件原名，同步展示中文别名与功能说明；支持设置分组和排序规则，内置 10,314 条插件中文参考资料，也支持自定义备注和 AI 批量分析。
+用于查阅与整理你已安装的 Obsidian 第三方插件，保留插件原名，同步展示中文别名与功能说明；支持设置分组和排序规则，内置 12,214 条插件中文参考资料，也支持自定义备注和 AI 批量分析。
 
 ![Extension Index 插件索引宣传封面](docs/images/01-封面.png)
 
@@ -23,7 +23,7 @@ This plugin helps you view and organize your installed third‑party Obsidian pl
 
 - 在侧边栏分行展示插件原名及中文别名；已安装插件列表支持按原名或中文别名搜索，可自定义排序与分组。
 - 支持为插件设置自定义别名、备注和分组，也能随时恢复预置内容；个人编辑内容优先级高于自动生成内容与内置资料库。
-- 内置 10,314 条离线中文参考资料，覆盖 2026-11-13 官方目录快照中累计下载超过 10 次的全部 10,253 个插件，并保留 61 条原有范围外资料。资料可能存在翻译不准确或内容滞后的情况，欢迎通过反馈渠道指正。
+- 内置 12,214 条离线中文参考资料，覆盖 2026-12-20 官方目录快照中累计下载超过 10 次的全部 11,838 个插件，并保留 376 条原有范围外资料。资料可能存在翻译不准确或内容滞后的情况，欢迎通过反馈渠道指正。
 - 可按需联网翻译缺失的插件介绍，或是调用你自行配置的 AI 服务解析插件公开文档。相关功能需手动启用，调用 AI 服务可能产生费用。
 
 ![已安装插件列表：中文别名、独立排序与手动分组](docs/images/PixPin_2026-11-02_21-50-00.png)

@@ -730,13 +730,87 @@ test("已核实的内置别名突出功能，纠正字面误译", () => {
   assert.equal(getNote(data, "asciidoc-live").alias, "AsciiDoc 实时预览");
 });
 
-test("官方快照中累计下载超过10次的插件均有离线资料，覆盖集合精确匹配", () => {
-  // 2026-11-13 catalog/stats snapshot; retain 61 earlier references outside the selection.
-  const retained = new Set(["ai-knowledge-hub","almagest","authors-toolbox","auto-anki","bases-kanban","bases-pill-colors","bastion","bindery","busqueda-sin-tildes","claudian","dada-todo-list","data-files-editor","file-master","floating-sticky-notes","folder-focus","glasscockpit","graph-colour-spawn","graph-spawn","graphnosis","gyazo","hermes-studio","i18n","image-workflow","inkflow","lan-vault-sync","maguilanote","markitdown-flow","md-journal","md-to-hwpx","mindflow","module-box","name-dialogue","neogdsync","nextcloud-sync","note-tidy","notewright","notioneer","nox-sync","np-rf-analysis","obmind","outlook-drop-importer","painter","pkmer","plugin-manager-cn","prism-studio","rchery","run-in-background","section-variants","slexkit","smart-done-mover","speakpen-sync","stickyflow","study-time-statistics","task-manager-bases-view","tasknotes-views","team-relay-sync","thinker","thinker-tomatodo","thinkers","ticktick-bridge","vault-chat-agent"]);
-  const ids = [...Plugin.testAPI.BUILTINS.keys()].filter(id => !retained.has(id)).sort();
-  assert.equal(ids.length, 10253);
+test("官方快照中累计下载超过10次的插件覆盖集合精确匹配", () => {
+  // 2026-12-20 catalog and stats from obsidianmd/obsidian-releases@64c6af91ad025e1ddc543a77a7235b77c778ab77.
+  // Keep 376 previously translated plugins outside the current download threshold or catalog.
+  const retained = new Set([
+    "a-diary-habits", "a-life-archive", "agent-manager", "ai-paste-cleaner", "ai-providers", "ai-rewrite", "aigifmaker",
+    "almagest", "annotation-inbox", "annotator-json-export", "another-simple-todoist-sync", "anysocket-sync", "aprils-automatic-timelines", "arcadia-connect",
+    "arcadia-hub", "arcadia-toolbar", "artinors-kanban", "asciidoc-files", "atlas-vtt-connect", "auto-remove", "autocorrect-formatter",
+    "autofit-tabs", "backdrop-sync", "banyan", "bases-card-wrap", "bases-filter-switches", "bases-freeze-panes", "bases-kanban",
+    "bases-link-graph", "bases-manual-order", "bases-multi-edit", "bases-note-templates", "bases-property-repair", "bases-row-deltas", "bases-task-rows",
+    "bases-view-checkpoints", "bases-view-extract", "bastion", "bibtex-manager", "block-drag-links", "block-link-plus", "book-smith",
+    "brief-coder", "busqueda-sin-tildes", "cairn-vault-linter", "call-notes-sync", "callout-manager", "callout-table-footnotes", "canvas-companion",
+    "carbonwire", "card-question-sheet", "card-walk", "chapter-batch-export", "character-companion", "checkbox-sounds", "circuit-sketcher",
+    "claudian", "clockify-mobile-timer", "close-window-when-empty", "code-block-fold", "code-folding", "coderecall", "codex-agent-chat",
+    "collapsible-code-blocks", "collis", "color-folders-files", "color-math", "colored-tags", "colorful-heading-underlines", "colorizelt",
+    "colornote-backup-import", "communitynoteshub", "compile-loss-check", "config-drift-watcher", "confluence-integration", "content-addressed-attachments", "content-publisher",
+    "conventional-commit-draft", "cooking-navigator", "copy-as-latex", "copy-url-in-preview", "cordee", "cover-banner", "craft-link-repair",
+    "create-task", "cross-platform-manager", "css-settings-panel", "csv-formula-shield", "custom-views", "d2-obsidian", "day-one-importer",
+    "daylio-backup-import", "deutsch-assistant", "devmate", "digital-archive", "discussion-brief-cards", "documents-activity-tracker", "dot-diagrams",
+    "dotdotgod-traceability", "dragger", "dxf-viewer-editor", "easy-timeline", "easy-typing-obsidian", "easy-writing-goal", "emaki-video-generator",
+    "embed-outline", "enhanced-copy", "enterprise-issue-cards", "entity-linker", "epiphany", "epoch-note-converter", "fellowship-companion",
+    "fieldy-sync", "file-manager", "file-ops-plus", "findoc", "fixation-reader", "flatten-table", "folder-focus",
+    "folder-tabulation", "fountain-reference-panel", "frontmatter-link-repair", "fuzzy-chinese-pinyin", "gallery-navigator", "gamebase", "gamer-giveaways",
+    "gcal-sync", "git-file-explorer", "github-link", "gloss-reader", "graph-colour-spawn", "graph-link-types", "graph-spawn",
+    "graphnosis", "gyazo", "hangarx", "harper", "heading-link-sync", "hr-fold-stop", "hudson-auto-organizer-ai",
+    "i18n", "icloud-contacts", "iconic-custom", "icor-for-life-scaffold-check", "idealogs-annotator", "image-workflow", "incremental-id",
+    "inkflow", "inkporter", "inline-block-embeds", "inline-todo", "inoh", "iron-vault", "ishibashi-auto-tagger",
+    "ishibashi-web-clipper-next", "jelly", "joplin-import", "journey-import", "json-payload-delta", "junit-failure-notes", "kakoune",
+    "kami-reader-companion", "kanban-bases-view-cl", "kanban-draft-vault", "kanban-embed", "karma-notes", "kavel-image-generator", "kb-workbench",
+    "ketcher", "key-value-list", "keyboard-analyzer", "kindle-highlights-import", "knox-sync", "koi-sync", "kr-book-info-plugin",
+    "lang-plus", "lapis-lazuli-ai-assistant", "last-position", "latex-studio", "ledger-governance", "lilium", "line-cut-guard",
+    "link-logos", "literate-haskell", "live-template-results", "local-gpt", "local-tts-reader", "lockfile-upgrade-notes", "maildump",
+    "make-md", "manager", "mapbox-location", "markdown-tags", "marp-tikz-plus", "mathpad", "md-journal",
+    "mdfriday", "memochron", "mermaid-nixie", "modalforms", "module-box", "monolithos", "mosaicbackend",
+    "movoa-video-generator", "mpv-links", "multiple-daily-notes", "narrator", "native-git-bridge", "neogdsync", "nifty-links",
+    "note-from-form", "note-radar", "note-ris-export", "note-word-comments", "note_uid_generator", "notelert", "notemd",
+    "notepic-oss", "notes-to-strapi-export-article-ai", "notestation-nsx-import", "notewright", "notion-style-comments", "nox-sync", "nutstore-sync",
+    "ob-epub-reader", "obsidian-bible-linker", "obsidian-card-view-switcher-plugin", "obsidian-clipper", "obsidian-core-search-assistant-plugin", "obsidian-douban-plugin", "obsidian-enhancing-export",
+    "obsidian-epub-plugin", "obsidian-full-calendar", "obsidian-fullscreen-plugin", "obsidian-imgur-plugin", "obsidian-local-file-interface-plugin", "obsidian-markdown-formatting-assistant-plugin", "obsidian-mindmap-nextgen",
+    "obsidian-plantuml", "obsidian-raindrop-highlights", "obsidian-title-serial-number-plugin", "obsidian-trello", "octavo", "omarchy-writing", "omni-quiz",
+    "one-way-backlinks", "open-pdf-translate", "ovo-chat", "oxill-mail", "oxill-read-book", "ozanshare-publish", "painter",
+    "pandoc-extended-markdown", "paper-manager", "paperclaw", "pdf-bat", "pdf-cover-cards", "pdf-crop-refresh", "pdf-mermaid-fix",
+    "pdf-reply-export", "pf2-action-icons", "pi-chat", "pkmer", "plain-text-tables", "plugin-manager-cn", "pocket-letter-chords",
+    "pocket-mochi-export", "pocket-note-quiz", "pocket-symbolic-solver", "poker", "prism-studio", "proletarian-wizard", "properties-pdf-export",
+    "property-change-ledger", "quick-peek-sidebar", "rchery", "readable", "reading-tap-guard", "reclipped-official", "rednotebook-backup-import",
+    "regex-css-highlighter", "relate", "relative-image-width", "remote-ssh", "rev-view", "revision-session-marks", "saloon",
+    "scene-notes-to-fountain", "scene-subtree-mover", "script-launcher", "scrybble.ink", "search-operators", "second-reader-promote", "seeker",
+    "semalogic", "shared-tex-preamble", "shortcuts-bridge", "shudong-diary", "side-note", "simple-anki-sync", "simple-sticky-notes",
+    "single-file-daily-notes", "slexkit", "smart-done-mover", "smartmd", "songfolio", "speakpen-sync", "status-pilot",
+    "steady-inline-math", "steamgriddb-embedder", "storyscore", "studyos-notes", "substack-export-import", "surfing", "swiftlatex-render",
+    "sxjeel-spell-checker", "sync-and-mcp", "sync-churn-watch", "synced-trash", "synced-vault", "synthesis-learning-companion", "table-rollup",
+    "table-row-links", "tabletop-for-atlas", "tag-pairings", "tag-properties", "task-calendar-bridge", "task-field-labels", "task-id-audit",
+    "task-manager-bases-view", "taskgift", "tasknotes-jira", "tasknotes-views", "telegram-inbox", "tend", "termux-bridge",
+    "text-snippets-obsidian", "textbundle-files", "thecap-cv-generator", "thinker", "thinker-tomatodo", "thinkers", "tickticksync",
+    "timer", "timetracker", "tiny-habits", "tlt-timeline-things", "todo-panel", "toggl-mobile-timer", "trace",
+    "tradenote", "tree-search", "typing-transformer-obsidian", "unitade", "vault-chat-agent", "vault-path-portability", "vault-talk",
+    "vextab", "vimwiki-import", "visit-history", "visual-line-numbers", "voice-summary-workflow", "web-task-dashboard", "webbat",
+    "wechat-collector", "wikigraph", "wikilink-alias-markup", "word-count-property", "word-frequency", "wordpress-wxr-import", "wucai-highlights-official",
+    "yaml-json-toml-converter", "yh-inklight", "yolo", "yuque-sorting", "zoho-znote-import",
+  ]);
+  const builtins = Plugin.testAPI.BUILTINS;
+  assert.equal(builtins.size, 12214);
+  const ids = [...builtins.keys()].filter(id => !retained.has(id)).sort();
+  assert.equal(ids.length, 11838);
   assert.equal(require("node:crypto").createHash("sha256").update(ids.join("\n")).digest("hex"),
-    "30115b9652e8acb725a43962ba856557cbb07478999d93df28a5ea959c2ee930");
+    "fa562fbe865d8045e5d8fcc4f88ad8ac599ae4040654cb2f61c82d0f9b7ae6ed");
+});
+
+test("新增词条显示主要用途，避免将类型和面板误译", () => {
+  const data = parseData(null);
+  assert.equal(getNote(data, "obsidget").alias, "交互组件工作室");
+  assert.equal(getNote(data, "ace-actions").alias, "ACE 笔记分类与归档");
+  assert.match(getNote(data, "ace-actions").description, /指定类型/);
+  assert.equal(getNote(data, "youtube-panel").alias, "YouTube 侧栏播放");
+  assert.match(getNote(data, "canvas-lod").description, /FSRS/);
+});
+
+test("词库更新提供缺失别名并刷新已有用途说明", () => {
+  const data = parseData(null);
+  assert.equal(getNote(data, "tables").alias, "交互式单文件表格");
+  assert.equal(getNote(data, "podcast-note").alias, "播客资料入笔记");
+  assert.match(getNote(data, "weave-epub-reader").description, /EPUB、MOBI、AZW3/);
 });
 
 
